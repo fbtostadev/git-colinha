@@ -1,0 +1,201 @@
+{
+  "titulo": "Colinha de Git do Yuri",
+  "abertura": "Ache o que você quer fazer, copie a frase e cole no agente. Passe o mouse ou toque nos termos sublinhados para entender cada um.",
+  "repositorio": "https://github.com/sua-org/seu-repo",
+  "mapa": {
+    "titulo": "Por onde o trabalho anda",
+    "sua": { "termo": "design-tuning", "apelido": "Sua versão", "branch": "design-tuning/yuri" },
+    "fabricio": { "termo": "design-tuning", "apelido": "Versão do Fabrício", "branch": "design-tuning/ai-craft-enhanced" },
+    "comum": { "termo": "comum", "apelido": "Mesa comum", "branch": "design-tuning/comum" },
+    "dev": { "termo": "dev", "apelido": "Versão Principal", "branch": "dev" },
+    "main": { "termo": "main", "apelido": "Produção", "branch": "main" },
+    "volta": "As novidades da Versão Principal voltam para as versões de design"
+  },
+  "momentos": [
+    { "id": "em-dia", "titulo": "Ficar em dia" },
+    { "id": "salvar", "titulo": "Salvar" },
+    { "id": "juntar", "titulo": "Juntar" },
+    { "id": "explorar", "titulo": "Explorar e desfazer" },
+    { "id": "problema", "titulo": "Deu problema" }
+  ],
+  "desejos": [
+    {
+      "id": "onde-estou", "momento": "em-dia", "nivel": "livre",
+      "pergunta": "Quer saber em que versão você está?",
+      "motivacao": "Para não mexer na versão errada nem esquecer algo sem salvar.",
+      "caminho": "[[status|Status]]",
+      "frase": "Em que branch eu estou? Tem alguma mudança sem commit ou sem push? Só me conte, não mude nada.",
+      "comando": ["git status"],
+      "github": { "texto": "Sua branch", "caminho": "/tree/design-tuning/yuri" }
+    },
+    {
+      "id": "trazer-dev", "momento": "em-dia", "nivel": "livre",
+      "pergunta": "Quer trazer as mudanças recentes da Versão Principal para a sua versão de design?",
+      "motivacao": "Para desenhar em cima da Max de hoje. Quanto mais você espera, maior a chance de [[conflito]].",
+      "caminho": "[[merge|Merge]] da [[dev]] na sua branch",
+      "frase": "Salve o que estiver pendente num commit e traga as novidades da origin/dev para a minha branch design-tuning/yuri com um merge. Se der conflito, pare e me mostre.",
+      "comando": ["git fetch origin", "git merge origin/dev"],
+      "github": { "texto": "Novidades da dev", "caminho": "/commits/dev" }
+    },
+    {
+      "id": "trazer-comum", "momento": "em-dia", "nivel": "livre",
+      "pergunta": "Quer trazer o que o Fabrício já colocou na mesa comum?",
+      "motivacao": "Para continuar a partir das ideias dele, e não em paralelo.",
+      "caminho": "[[merge|Merge]] da [[comum|mesa comum]] na sua branch",
+      "frase": "Salve o que estiver pendente num commit e traga a origin/design-tuning/comum para a minha branch design-tuning/yuri com um merge. Depois me conte o que mudou na tela.",
+      "comando": ["git fetch origin", "git merge origin/design-tuning/comum"],
+      "github": { "texto": "Mesa comum", "caminho": "/commits/design-tuning/comum" }
+    },
+    {
+      "id": "checkpoint", "momento": "salvar", "nivel": "livre",
+      "pergunta": "Quer salvar suas últimas iterações num checkpoint?",
+      "motivacao": "Para ter um ponto seguro para onde voltar. Ele fica só no seu computador até você enviar.",
+      "caminho": "[[commit|Commit]]",
+      "frase": "Faça um commit das minhas últimas mudanças na design-tuning/yuri, com uma descrição curta do que mudou na tela. Antes, me mostre o que vai entrar.",
+      "comando": ["git add <arquivos>", "git commit -m \"o que mudou na tela\""]
+    },
+    {
+      "id": "nuvem", "momento": "salvar", "nivel": "livre",
+      "pergunta": "Quer que seus checkpoints apareçam no GitHub?",
+      "motivacao": "Para ter uma cópia fora do seu computador e o Fabrício conseguir ver.",
+      "caminho": "[[push|Push]]",
+      "frase": "Envie meus commits da design-tuning/yuri para o GitHub com um push normal, sem forçar.",
+      "comando": ["git push origin design-tuning/yuri"],
+      "github": { "texto": "Seus checkpoints", "caminho": "/commits/design-tuning/yuri" }
+    },
+    {
+      "id": "marco", "momento": "salvar", "nivel": "livre",
+      "pergunta": "Ficou bom e você quer guardar essa versão com nome?",
+      "motivacao": "Para reencontrar fácil uma fase do design, mesmo depois de mudar tudo.",
+      "caminho": "[[marco|Branch de marco]]",
+      "frase": "Guarde a versão atual numa branch chamada design-tuning/yuri-marco-NOME e envie para o GitHub. Continue trabalhando na design-tuning/yuri.",
+      "comando": ["git branch design-tuning/yuri-marco-<nome>", "git push origin design-tuning/yuri-marco-<nome>"],
+      "github": { "texto": "Todas as branches", "caminho": "/branches/all?query=design-tuning" }
+    },
+    {
+      "id": "fundir", "momento": "juntar", "nivel": "com o Fabrício",
+      "pergunta": "Quer que suas últimas iterações sejam fundidas com as do Fabrício?",
+      "motivacao": "Para os dois partirem do mesmo design. Vocês olham juntos antes de fundir.",
+      "caminho": "[[pr|Pull request]] para a [[comum|mesa comum]]",
+      "frase": "Quero juntar meu trabalho na mesa comum. Crie uma cópia da minha branch chamada design-tuning/yuri-entrega-TEMA, envie e abra um PR dela para a design-tuning/comum. Não funda ainda e volte para a design-tuning/yuri.",
+      "atencao": "O PR sai de uma cópia porque o GitHub apaga a branch de origem depois de fundir. Quando fundir, traga a mesa comum de volta para a sua versão antes de continuar.",
+      "comando": ["git switch -c design-tuning/yuri-entrega-<tema>", "git push origin design-tuning/yuri-entrega-<tema>", "gh pr create --base design-tuning/comum", "git switch design-tuning/yuri"],
+      "github": { "texto": "Pull requests", "caminho": "/pulls" }
+    },
+    {
+      "id": "mostrar", "momento": "juntar", "nivel": "livre",
+      "pergunta": "Quer mostrar uma ideia sem fundir ainda?",
+      "motivacao": "Para o Fabrício comentar enquanto ainda dá para mudar de rumo.",
+      "caminho": "[[rascunho|Pull request em rascunho]]",
+      "frase": "Crie uma cópia da minha branch chamada design-tuning/yuri-entrega-TEMA, envie e abra um PR em rascunho dela para a design-tuning/comum, explicando a ideia. Volte para a design-tuning/yuri e me passe o link.",
+      "comando": ["git switch -c design-tuning/yuri-entrega-<tema>", "git push origin design-tuning/yuri-entrega-<tema>", "gh pr create --draft --base design-tuning/comum", "git switch design-tuning/yuri"],
+      "github": { "texto": "Pull requests", "caminho": "/pulls" }
+    },
+    {
+      "id": "comparar", "momento": "juntar", "nivel": "livre",
+      "pergunta": "Quer comparar a sua versão com a do Fabrício?",
+      "motivacao": "Para ver onde vocês divergiram antes de juntar.",
+      "caminho": "[[diff|Diff]]",
+      "frase": "Compare a minha design-tuning/yuri com a origin/design-tuning/ai-craft-enhanced e me conte, em palavras de design, o que está diferente em cada tela. Não mude nada.",
+      "comando": ["git fetch origin", "git diff origin/design-tuning/ai-craft-enhanced design-tuning/yuri"],
+      "github": { "texto": "O que só a sua tem", "caminho": "/compare/design-tuning/ai-craft-enhanced...design-tuning/yuri" }
+    },
+    {
+      "id": "subir", "momento": "juntar", "nivel": "com o Fabrício",
+      "pergunta": "Quer que o design de vocês chegue à Versão Principal?",
+      "motivacao": "Para o time passar a construir em cima dele.",
+      "caminho": "[[pr|Pull request]] da [[comum|mesa comum]] para a [[dev]]",
+      "frase": "Liste o que a origin/design-tuning/comum tem e a origin/dev ainda não tem, tela por tela, para eu combinar a subida com o Fabrício. Não abra PR.",
+      "atencao": "Sua parte é preparar a lista. Quem abre esse PR é o Fabrício.",
+      "comando": ["git fetch origin", "git log origin/dev..origin/design-tuning/comum"],
+      "github": { "texto": "O que falta subir", "caminho": "/compare/dev...design-tuning/comum" }
+    },
+    {
+      "id": "ideia", "momento": "explorar", "nivel": "livre",
+      "pergunta": "Quer testar uma ideia maluca sem estragar a sua versão?",
+      "motivacao": "Para errar à vontade. Se não der certo, é só voltar para a sua branch.",
+      "caminho": "[[branch|Branch]] nova a partir da sua",
+      "frase": "Salve o que estiver pendente num commit e crie uma branch nova a partir da minha, chamada design-tuning/yuri-ideia-NOME, para eu testar uma ideia.",
+      "comando": ["git switch -c design-tuning/yuri-ideia-<nome>"]
+    },
+    {
+      "id": "descartar", "momento": "explorar", "nivel": "cuidado",
+      "pergunta": "Quer jogar fora o que fez desde o último checkpoint?",
+      "motivacao": "Para recomeçar limpo quando a tentativa não valeu.",
+      "caminho": "[[restore|Restore]]",
+      "frase": "Quero descartar o que mudei desde o último commit. Primeiro me mostre a lista do que vou perder e só descarte depois do meu ok.",
+      "atencao": "Não tem volta: o que não virou commit some.",
+      "comando": ["git status", "git restore <arquivos>"]
+    },
+    {
+      "id": "desfazer-um", "momento": "explorar", "nivel": "livre",
+      "pergunta": "Quer desfazer só um checkpoint e manter os outros?",
+      "motivacao": "Para tirar uma mudança que não funcionou sem perder o que veio depois.",
+      "caminho": "[[revert|Revert]]",
+      "frase": "Liste meus últimos commits com data e descrição. Vou escolher um para você desfazer com revert, mantendo os outros.",
+      "comando": ["git log --oneline", "git revert <commit>"],
+      "github": { "texto": "Seus checkpoints", "caminho": "/commits/design-tuning/yuri" }
+    },
+    {
+      "id": "voltar", "momento": "explorar", "nivel": "livre",
+      "pergunta": "Quer voltar a um checkpoint antigo?",
+      "motivacao": "Para retomar uma fase anterior sem apagar o que veio depois.",
+      "caminho": "[[branch|Branch]] a partir de um [[commit]]",
+      "frase": "Liste meus últimos commits com data e descrição. Vou escolher um para você abrir numa branch nova, chamada design-tuning/yuri-volta-NOME, sem apagar nada da atual.",
+      "comando": ["git log --oneline", "git switch -c design-tuning/yuri-volta-<nome> <commit>"],
+      "github": { "texto": "Seus checkpoints", "caminho": "/commits/design-tuning/yuri" }
+    },
+    {
+      "id": "conflito", "momento": "problema", "nivel": "com o Fabrício",
+      "pergunta": "Apareceu um conflito?",
+      "motivacao": "Você e outra pessoa mudaram o mesmo trecho, e o Git não escolhe sozinho. Nada foi perdido.",
+      "caminho": "Resolver o [[conflito]]",
+      "frase": "Deu conflito. Para cada ponto, me mostre a minha versão e a outra, explique a diferença na tela e espere eu escolher. Não decida por mim.",
+      "atencao": "Se a outra versão for do Fabrício, escolham juntos.",
+      "comando": ["git status", "git merge --abort"]
+    },
+    {
+      "id": "recusado", "momento": "problema", "nivel": "cuidado",
+      "pergunta": "O GitHub recusou o seu push?",
+      "motivacao": "Quase sempre há algo no GitHub que ainda não está no seu computador.",
+      "caminho": "[[pull|Pull]] e depois [[push]]",
+      "frase": "O push da design-tuning/yuri foi recusado. Me explique o motivo em linguagem simples. Se faltar algo do GitHub, traga com um pull e tente de novo. Não force o push nem pule as verificações.",
+      "comando": ["git pull --no-rebase origin design-tuning/yuri", "git push origin design-tuning/yuri"]
+    }
+  ],
+  "nunca": {
+    "titulo": "Nunca, nem que o agente sugira",
+    "frase_titulo": "Cole isto no começo da conversa",
+    "frase": "Regras de Git desta conversa: trabalhe só na design-tuning/yuri e nas branches que começam com design-tuning/yuri-. Nunca faça push na main, na dev, na branch do Fabrício ou de tags. Nunca force um push, nunca use --no-verify e nunca inclua .env ou senhas num commit. Na dúvida, pare e me pergunte.",
+    "itens": [
+      { "oque": "[[push|Push]] ou [[pr|PR]] para a [[main]]", "porque": "A main é o site no ar. O que entra nela vai direto para os clientes." },
+      { "oque": "Push forçado", "porque": "Ele troca o histórico do GitHub pelo seu e pode apagar o trabalho de outra pessoa." },
+      { "oque": "Pular as verificações com --no-verify", "porque": "Elas pegam o erro antes do time. Se barrou, peça ao agente para explicar o motivo." },
+      { "oque": "Senhas ou arquivo .env num [[commit]]", "porque": "Ficam no histórico mesmo depois de apagados." },
+      { "oque": "Mexer direto na [[branch]] do Fabrício", "porque": "Ele pode estar no meio de algo. O encontro é na mesa comum." },
+      { "oque": "Enviar uma tag", "porque": "No repositório da Max, as tags marcam versões publicadas. Use uma [[marco|branch de marco]]." }
+    ]
+  },
+  "glossario": {
+    "repositorio": { "nome": "Repositório", "curto": "A pasta do projeto com todo o histórico dela.", "analogia": "Um arquivo do Figma que lembra de cada versão." },
+    "origin": { "nome": "Origin", "curto": "O apelido da cópia que está no GitHub. origin/dev é a dev de lá, não a do seu computador.", "analogia": "O original na nuvem; você trabalha numa cópia." },
+    "branch": { "nome": "Branch", "curto": "Uma linha de trabalho separada, que não afeta as outras.", "analogia": "Duplicar o arquivo para mexer sem medo." },
+    "design-tuning": { "nome": "Design tuning", "curto": "As branches em que o design da Max evolui. Cada um tem a sua, criada a partir da dev.", "analogia": "A bancada de cada designer." },
+    "comum": { "nome": "Mesa comum", "curto": "A branch design-tuning/comum, onde o seu trabalho e o do Fabrício se encontram.", "analogia": "A mesa onde os dois colocam as peças prontas." },
+    "dev": { "nome": "Dev", "curto": "A Versão Principal de trabalho. Todo o time junta as mudanças nela antes de publicar.", "analogia": "O ensaio geral antes da estreia." },
+    "main": { "nome": "Main", "curto": "A versão publicada, que os clientes usam.", "analogia": "A vitrine da loja." },
+    "status": { "nome": "Status", "curto": "Mostra em que branch você está e o que ainda não foi salvo.", "analogia": "O “você está aqui” do mapa." },
+    "commit": { "nome": "Commit", "curto": "Um checkpoint com descrição, guardado no seu computador.", "analogia": "Salvar o jogo antes do chefão." },
+    "push": { "nome": "Push", "curto": "Envia seus commits para o GitHub.", "analogia": "Subir o arquivo para a nuvem." },
+    "fetch": { "nome": "Fetch", "curto": "Verifica o que há de novo no GitHub sem mexer nos seus arquivos.", "analogia": "Olhar a caixa de correio sem abrir as cartas." },
+    "pull": { "nome": "Pull", "curto": "Busca as novidades do GitHub e já junta com o que você tem. É um fetch seguido de um merge.", "analogia": "Baixar a versão mais nova da nuvem." },
+    "merge": { "nome": "Merge", "curto": "Junta as mudanças de uma branch em outra.", "analogia": "Unir duas cópias do arquivo numa só." },
+    "pr": { "nome": "Pull request (PR)", "curto": "Um pedido para juntar a sua branch em outra, com espaço para ver e comentar antes.", "analogia": "Chamar para uma revisão antes de aprovar." },
+    "rascunho": { "nome": "Rascunho (draft)", "curto": "Um PR aberto só para conversa, que ninguém consegue fundir ainda.", "analogia": "Mostrar o esboço, não a arte final." },
+    "diff": { "nome": "Diff", "curto": "A lista do que mudou entre duas versões.", "analogia": "O jogo dos sete erros, já com as respostas." },
+    "conflito": { "nome": "Conflito", "curto": "Duas mudanças no mesmo trecho. Alguém precisa escolher qual fica.", "analogia": "Duas pessoas pintando a mesma parede de cores diferentes." },
+    "restore": { "nome": "Restore", "curto": "Descarta o que mudou num arquivo desde o último commit.", "analogia": "Fechar sem salvar." },
+    "revert": { "nome": "Revert", "curto": "Cria um commit novo que desfaz um antigo. O histórico continua inteiro.", "analogia": "Passar a borracha e anotar que passou." },
+    "marco": { "nome": "Branch de marco", "curto": "Uma branch em que ninguém mexe, criada só para guardar uma versão.", "analogia": "Uma foto da tela com etiqueta." }
+  }
+}
